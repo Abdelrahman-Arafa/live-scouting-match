@@ -1,16 +1,30 @@
-# live_scouting_match
+# Live Scouting Match
 
-A new Flutter project.
+A Flutter app for recording live football scouting events and preparing match
+reports.
 
-## Getting Started
+## Match scouting features
 
-This project is a starting point for a Flutter application.
+- Record goals for either team, shots and chances, set pieces, penalties,
+  fouls/cards, transitions, and substitutions while the match timer runs.
+- Capture chance details in a multi-select tactical form and review them in a
+  separate table from the goal log.
+- Rate starters and substitutes from 1 to 4, with player strengths and
+  weaknesses.
+- Share or save the complete Arabic match report as a PDF from the report tab.
 
-A few resources to get you started if this is your first Flutter project:
+## Project structure
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- `lib/main.dart` starts the app; `lib/app.dart` configures the app theme and
+  root page.
+- `lib/pages/scouting_home_page.dart` owns the match state and tab navigation.
+  Its focused tab builders and dialogs are in
+  `lib/pages/scouting_home_page/`.
+- `lib/models/` contains scouting record models.
+- `lib/data/` contains formation presets and set-piece zones.
+- `lib/theme/` contains shared app colors.
+- `lib/widgets/` contains custom pitch and shot-map painters.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Checks
+
+Run `flutter analyze` and `flutter test` from the project root.
