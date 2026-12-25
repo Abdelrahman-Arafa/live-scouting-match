@@ -29,7 +29,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
-      - run: flutter build web --release --base-href "/live-scouting-match/" --dart-define-from-file="$RUNNER_TEMP/supabase-defines.json"
+      - run: flutter build web --release --base-href "/live-scouting-match/" --no-wasm-dry-run --dart-define-from-file="$RUNNER_TEMP/supabase-defines.json"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
