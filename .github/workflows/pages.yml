@@ -23,13 +23,12 @@ jobs:
         with:
           channel: stable
       - run: flutter pub get
-      - run: >-
-          flutter build web --release --base-href "/live-scouting-match/"
-          --dart-define=SUPABASE_URL="$SUPABASE_URL"
-          --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
+      - name: Write Supabase build defines
+        run: python3 -c 'import json, os; print(json.dumps({"SUPABASE_URL": os.environ["SUPABASE_URL"], "SUPABASE_PUBLISHABLE_KEY": os.environ["SUPABASE_PUBLISHABLE_KEY"]}))' > "$RUNNER_TEMP/supabase-defines.json"
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+      - run: flutter build web --release --base-href "/live-scouting-match/" --dart-define-from-file="$RUNNER_TEMP/supabase-defines.json"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
