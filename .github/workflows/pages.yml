@@ -25,7 +25,20 @@ jobs:
       - run: flutter pub get
       - name: Write Supabase build defines
         run: |
-          python3 -c 'import json, os; print(json.dumps({"SUPABASE_URL": os.environ["SUPABASE_URL"], "SUPABASE_PUBLISHABLE_KEY": os.environ["SUPABASE_PUBLISHABLE_KEY"]}))' > "$RUNNER_TEMP/supabase-defines.json"
+          python3 - <<'PY'
+          import json
+          import os
+
+          names = ("SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY")
+          values = {name: os.environ[name].strip() for name in names}
+          for name, value in values.items():
+              if not value:
+                  raise SystemExit(f"{name} secret is empty")
+              if "\n" in value or "\r" in value:
+                  raise SystemExit(f"{name} must not contain line breaks")
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "supabase-defines.json"), "w") as config:
+              json.dump(values, config)
+          PY
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
