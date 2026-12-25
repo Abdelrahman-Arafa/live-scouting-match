@@ -1,9 +1,9 @@
 part of '../scouting_home_page.dart';
 
 extension _ReportTabSection on _ScoutingHomePageState {
-  // Tab 5: Subs, Dangerous Players & Goals
+  // Tab 5: Dangerous Players & Goals
   // -------------------------------------------------------------------------
-  Widget _buildSubsAndDangerTab() {
+  Widget _buildDangerAndGoalsTab() {
     final starred = _lineup.where((p) => p.dangerous).toList();
     return ListView(
       padding: const EdgeInsets.all(12),
@@ -60,43 +60,6 @@ extension _ReportTabSection on _ScoutingHomePageState {
               ),
             ],
           ),
-        ),
-        const SizedBox(height: 10),
-        _card(
-          title: 'سجل التبديلات (${_subs.length})',
-          dotColor: kRed,
-          child:
-              _subs.isEmpty
-                  ? const Text(
-                    'لا توجد تبديلات بعد.',
-                    style: TextStyle(color: kMuted, fontSize: 12),
-                  )
-                  : Column(
-                    children:
-                        _subs
-                            .map(
-                              (s) => ListTile(
-                                dense: true,
-                                leading: Text(
-                                  s.minute,
-                                  style: const TextStyle(
-                                    color: kGold,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                title: Text(
-                                  '▼ ${s.outPlayer} ⇄ ▲ ${s.inPlayer}',
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 13,
-                                  ),
-                                ),
-                                subtitle:
-                                    s.shift.isNotEmpty ? Text(s.shift) : null,
-                              ),
-                            )
-                            .toList(),
-                  ),
         ),
         const SizedBox(height: 10),
         _card(

@@ -1,9 +1,21 @@
 import 'package:flutter/widgets.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
+import 'services/supabase_config.dart';
+import 'services/supabase_match_repository.dart';
 
 export 'app.dart';
 
-void main() {
-  runApp(const LiveScoutingApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  SupabaseMatchRepository? matchRepository;
+  if (SupabaseConfig.isConfigured) {
+    await Supabase.initialize(
+      url: SupabaseConfig.url,
+      publishableKey: SupabaseConfig.publishableKey,
+    );
+    matchRepository = SupabaseMatchRepository(Supabase.instance.client);
+  }
+  runApp(LiveScoutingApp(matchRepository: matchRepository));
 }

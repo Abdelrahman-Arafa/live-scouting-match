@@ -43,7 +43,7 @@ extension _LiveTabSection on _ScoutingHomePageState {
                     label: 'تبديل',
                     icon: Icons.sync_alt,
                     color: kBlue,
-                    onPressed: () => _tabCtrl.animateTo(1),
+                    onPressed: () => _tabCtrl.animateTo(11),
                   ),
                 ],
               ),

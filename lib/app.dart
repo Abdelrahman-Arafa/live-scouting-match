@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'pages/scouting_home_page.dart';
+import 'services/supabase_match_repository.dart';
 import 'theme/app_colors.dart';
 
 class LiveScoutingApp extends StatelessWidget {
-  const LiveScoutingApp({super.key});
+  const LiveScoutingApp({super.key, this.matchRepository});
+
+  final MatchRepository? matchRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +48,7 @@ class LiveScoutingApp extends StatelessWidget {
             textDirection: TextDirection.rtl,
             child: child ?? const SizedBox.shrink(),
           ),
-      home: const ScoutingHomePage(),
+      home: ScoutingHomePage(matchRepository: matchRepository),
     );
   }
 }
