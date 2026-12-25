@@ -24,7 +24,8 @@ jobs:
           channel: stable
       - run: flutter pub get
       - name: Write Supabase build defines
-        run: python3 -c 'import json, os; print(json.dumps({"SUPABASE_URL": os.environ["SUPABASE_URL"], "SUPABASE_PUBLISHABLE_KEY": os.environ["SUPABASE_PUBLISHABLE_KEY"]}))' > "$RUNNER_TEMP/supabase-defines.json"
+        run: |
+          python3 -c 'import json, os; print(json.dumps({"SUPABASE_URL": os.environ["SUPABASE_URL"], "SUPABASE_PUBLISHABLE_KEY": os.environ["SUPABASE_PUBLISHABLE_KEY"]}))' > "$RUNNER_TEMP/supabase-defines.json"
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
